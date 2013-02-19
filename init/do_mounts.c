@@ -80,8 +80,20 @@ static int match_dev_by_uuid(struct device *dev, const void *data)
 	const struct uuidcmp *cmp = data;
 	struct hd_struct *part = dev_to_part(dev);
 
+	char tmp[100];
+
 	if (!part->info)
 		goto no_match;
+
+	printk("  - candidate:\n");
+
+	strncpy(tmp, cmp->uuid, cmp->len);
+	tmp[cmp->len] = '\0';
+	printk("        - cmp->uuid is '%s'\n", tmp);
+
+	strncpy(tmp, part->info->uuid, cmp->len);
+	tmp[cmp->len] = '\0';
+	printk("        - part->info->uuid is '%s'\n", tmp);
 
 	if (strncasecmp(cmp->uuid, part->info->uuid, cmp->len))
 		goto no_match;

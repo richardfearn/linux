@@ -410,6 +410,7 @@ struct device *class_find_device(struct class *class, struct device *start,
 		return NULL;
 	}
 
+	printk("Doing device search...\n");
 	class_dev_iter_init(&iter, class, start, NULL);
 	while ((dev = class_dev_iter_next(&iter))) {
 		if (match(dev, data)) {
@@ -418,6 +419,7 @@ struct device *class_find_device(struct class *class, struct device *start,
 		}
 	}
 	class_dev_iter_exit(&iter);
+	printk("Finished.\n");
 
 	return dev;
 }

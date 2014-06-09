@@ -2530,6 +2530,7 @@ static int crypt_ctr_cipher_old(struct dm_target *ti, char *cipher_in, char *key
 	/* Allocate cipher */
 	ret = crypt_alloc_tfms(cc, cipher_api);
 	if (ret < 0) {
+		printk(KERN_ERR "Error allocating crypto tfm for cipher '%s' chainmode '%s'\n", cipher, chainmode);
 		ti->error = "Error allocating crypto tfm";
 		kfree(cipher_api);
 		return ret;

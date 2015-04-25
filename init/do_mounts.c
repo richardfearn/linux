@@ -83,6 +83,12 @@ static int match_dev_by_uuid(struct device *dev, const void *data)
 	if (!part->info)
 		goto no_match;
 
+        /*
+        printk("looking for: %s\n", cmp->uuid);
+        printk("found:       %s\n", part->info->uuid);
+        msleep(1000);
+        */
+
 	if (strncasecmp(cmp->uuid, part->info->uuid, cmp->len))
 		goto no_match;
 
